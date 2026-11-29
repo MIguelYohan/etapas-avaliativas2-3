@@ -12,7 +12,7 @@ const consultaSchema = new mongoose.Schema({
         required: true
     },
     data: {
-        type: String,
+        type: Date,
         required: true,
         unique: true
     },

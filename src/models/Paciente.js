@@ -11,7 +11,7 @@ const pacienteSchema = new mongoose.Schema({
         unique: true
     },
     dataNascimento: {
-        type: String,
+        type: Date,
         required: true
     }
 });
