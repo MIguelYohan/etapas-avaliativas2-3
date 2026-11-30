@@ -13,8 +13,7 @@ const consultaSchema = new mongoose.Schema({
     },
     data: {
         type: Date,
-        required: true,
-        unique: true
+        required: true
     },
     diagnostico: {
         type: String,

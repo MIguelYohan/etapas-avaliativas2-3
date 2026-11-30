@@ -8,7 +8,8 @@ const pacienteSchema = new mongoose.Schema({
     cpf: {
         type: String,
         required: true,
-        unique: true
+        unique: true,
+        match: [/^\d{11}$/, 'CPF deve conter 11 dígitos numéricos.']
     },
     dataNascimento: {
         type: Date,

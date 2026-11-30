@@ -12,7 +12,8 @@ const medicoSchema = new mongoose.Schema({
     crm: {
         type: String,
         required: true,
-        unique: true
+        unique: true,
+        match: [/^\d{3,6}[-/]?[A-Z]{2}$/i, 'CRM deve estar no formato número-UF (ex.: 123456-SP).']
     }
 });
 
