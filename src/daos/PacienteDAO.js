@@ -1,5 +1,11 @@
 import Paciente from '../models/Paciente.js';
 
+const ALLOWED_UPDATE_FIELDS = [
+    'nome',
+    'cpf',
+    'dataNascimento'
+];
+
 export default class PacienteDAO {
 
     async findAll() {
@@ -11,9 +17,14 @@ export default class PacienteDAO {
     }
 
     async updateById(id, data) {
+        const updateData = Object.fromEntries(
+            Object.entries(data ?? {})
+                .filter(([key]) => ALLOWED_UPDATE_FIELDS.includes(key))
+        );
+
         return await Paciente.findByIdAndUpdate(
             id,
-            data,
+            updateData,
             { new: true, runValidators: true }
         ).exec();
     }

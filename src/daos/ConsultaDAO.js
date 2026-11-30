@@ -1,23 +1,35 @@
 import Consulta from '../models/Consulta.js';
 
+const ALLOWED_UPDATE_FIELDS = [
+    'pacienteId',
+    'medicoId',
+    'data',
+    'diagnostico'
+];
+
 export default class ConsultaDAO {
 
-    async getAll() {
+    async findAll() {
         return await Consulta.find({})
         .populate('pacienteId')
         .populate('medicoId').exec();
     }
 
-    async getById(id) {
+    async findById(id) {
         return await Consulta.findById(id)
         .populate('pacienteId')
         .populate('medicoId').exec();
     }
 
     async updateById(id, data) {
+        const updateData = Object.fromEntries(
+            Object.entries(data ?? {})
+                .filter(([key]) => ALLOWED_UPDATE_FIELDS.includes(key))
+        );
+
         return await Consulta.findByIdAndUpdate(
             id,
-            data,
+            updateData,
             { new: true, runValidators: true }
         )
         .populate('pacienteId')

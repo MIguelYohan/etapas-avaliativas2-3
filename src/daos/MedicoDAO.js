@@ -1,7 +1,13 @@
 import Medico from '../models/Medico.js';
 
+const ALLOWED_UPDATE_FIELDS = [
+    'nome',
+    'especialidade',
+    'crm'
+];
+
 export default class MedicoDAO {
-    
+
     async findAll() {
         return await Medico.find({}).exec();
     }
@@ -11,9 +17,14 @@ export default class MedicoDAO {
     }
 
     async updateById(id, data) {
+        const updateData = Object.fromEntries(
+            Object.entries(data ?? {})
+                .filter(([key]) => ALLOWED_UPDATE_FIELDS.includes(key))
+        );
+
         return await Medico.findByIdAndUpdate(
             id,
-            data,
+            updateData,
             { new: true, runValidators: true }
         ).exec();
     }
