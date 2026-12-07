@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react';
 import { AlertCircle } from 'lucide-react';
 import { api } from './api/client.js';
 import Header from './components/Header.jsx';
-import FlowBar from './components/FlowBar.jsx';
 import MedicosView from './components/MedicosView.jsx';
 import PacientesView from './components/PacientesView.jsx';
 import ConsultasView from './components/ConsultasView.jsx';
@@ -14,7 +13,6 @@ export default function App() {
   const [consultas, setConsultas] = useState([]);
   const [selectedMedicoId, setSelectedMedicoId] = useState(null);
   const [selectedPacienteId, setSelectedPacienteId] = useState(null);
-  const [lastCreatedConsulta, setLastCreatedConsulta] = useState(null);
   const [loading, setLoading] = useState(true);
   const [apiOnline, setApiOnline] = useState(true);
   const [globalError, setGlobalError] = useState('');
@@ -56,9 +54,6 @@ export default function App() {
     loadAll();
   }, [loadAll]);
 
-  const selectedMedico = medicos.find((m) => m._id === selectedMedicoId) || null;
-  const selectedPaciente = pacientes.find((p) => p._id === selectedPacienteId) || null;
-
   const counts = {
     medicos: medicos.length,
     pacientes: pacientes.length,
@@ -72,14 +67,6 @@ export default function App() {
         onTabChange={setActiveTab}
         counts={counts}
         apiOnline={apiOnline}
-      />
-
-      <FlowBar
-        activeTab={activeTab}
-        selectedMedico={selectedMedico}
-        selectedPaciente={selectedPaciente}
-        lastCreatedConsulta={lastCreatedConsulta}
-        counts={counts}
       />
 
       <main className="workspace">
@@ -98,7 +85,6 @@ export default function App() {
             selectedId={selectedMedicoId}
             onSelect={setSelectedMedicoId}
             onRefresh={loadAll}
-            onConsultaCreated={(info) => setLastCreatedConsulta(info)}
             loading={loading}
           />
         )}

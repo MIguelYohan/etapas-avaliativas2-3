@@ -23,7 +23,6 @@ export default function MedicosView({
   selectedId,
   onSelect,
   onRefresh,
-  onConsultaCreated,
   loading,
 }) {
   const [search, setSearch] = useState('');
@@ -173,10 +172,6 @@ export default function MedicosView({
         `Consulta registrada e enviada para ${pacienteObj?.nome || 'o paciente'}.`
       );
       await onRefresh();
-      onConsultaCreated({
-        medicoNome: selectedMedico.nome,
-        pacienteNome: pacienteObj?.nome || 'Paciente',
-      });
     } catch (err) {
       setConsultaError(err.message);
     } finally {

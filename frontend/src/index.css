@@ -198,63 +198,6 @@ a:focus-visible {
   background: #ef4444;
 }
 
-/* Flow Bar */
-.flow-bar {
-  min-height: 52px;
-  background: var(--bg-stone);
-  border-bottom: 1px solid var(--border-strong);
-  padding: 10px 32px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.flow-steps {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.flow-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  padding: 5px 12px;
-  border-radius: 99px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink-secondary);
-  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
-}
-
-.flow-pill.active {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-soft);
-}
-
-.flow-pill.success {
-  border-color: var(--teal);
-  color: var(--teal);
-  background: var(--teal-soft);
-}
-
-.flow-arrow {
-  color: var(--ink-secondary);
-  display: inline-flex;
-  align-items: center;
-}
-
-.flow-summary {
-  font-size: 12px;
-  color: var(--ink-secondary);
-}
-
 /* Main Workspace */
 .workspace {
   flex: 1;
@@ -729,17 +672,6 @@ a:focus-visible {
     padding: 9px 8px;
     font-size: 13px;
     gap: 5px;
-  }
-  .flow-bar {
-    padding: 8px 14px;
-    gap: 8px;
-  }
-  .flow-steps {
-    gap: 6px;
-  }
-  .flow-pill {
-    padding: 4px 9px;
-    font-size: 12px;
   }
   .workspace {
     padding: 14px;
