@@ -1,12 +1,21 @@
 import 'dotenv/config';
-import mongoose from "mongoose";
+import mongoose from 'mongoose';
+
+let connectionPromise = null;
 
 export async function connectDatabase() {
-    try {
-        await mongoose.connect(process.env.MONGO_URI);
-    }
-    catch(e) {
-        console.log("Erro ao conectar com o banco de dados:", e);
-        process.exit(1);
-    }
+  if (mongoose.connection.readyState === 1) {
+    return mongoose.connection;
+  }
+
+  if (!connectionPromise) {
+    connectionPromise = mongoose
+      .connect(process.env.MONGO_URI)
+      .catch((err) => {
+        connectionPromise = null;
+        throw err;
+      });
+  }
+
+  return connectionPromise;
 }

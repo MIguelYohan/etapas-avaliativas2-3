@@ -35,7 +35,7 @@ export default function Header({ activeTab, onTabChange, counts, apiOnline }) {
         })}
       </nav>
 
-      <div className="api-status" title="Estado da API Express em localhost:3030">
+      <div className="api-status" title="Estado da conexão com a API Express">
         <span
           className={`status-dot${apiOnline ? '' : ' offline'}`}
           aria-hidden="true"

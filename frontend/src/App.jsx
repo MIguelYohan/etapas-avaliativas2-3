@@ -45,7 +45,7 @@ export default function App() {
     } catch (err) {
       setApiOnline(false);
       setGlobalError(
-        `Não foi possível conectar à API em localhost:3030 (${err.message}). Verifique se o servidor Express e o MongoDB estão em execução.`
+        `Não foi possível conectar à API (${err.message}). Verifique se o servidor Express e o MongoDB estão em execução.`
       );
     } finally {
       setLoading(false);
