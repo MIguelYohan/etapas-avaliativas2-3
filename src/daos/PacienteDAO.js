@@ -17,6 +17,7 @@ export default class PacienteDAO {
     }
 
     async updateById(id, data) {
+        // Filtra data, mantendo apenas os campos aceitos
         const updateData = Object.fromEntries(
             Object.entries(data ?? {})
                 .filter(([key]) => ALLOWED_UPDATE_FIELDS.includes(key))
